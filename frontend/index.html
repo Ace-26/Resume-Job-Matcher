@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini ATS – Resume ↔ JD Matcher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Mini ATS</h1>
+    <p class="subtitle">Upload a Resume and a Job Description to get a match score.</p>
+
+    <form id="uploadForm">
+      <div class="field">
+        <label>Resume (PDF/DOCX/TXT)</label>
+        <input type="file" name="resume" id="resume" accept=".pdf,.docx,.txt" required />
+      </div>
+      <div class="field">
+        <label>Job Description (PDF/DOCX/TXT)</label>
+        <input type="file" name="jd" id="jd" accept=".pdf,.docx,.txt" required />
+      </div>
+      <button type="submit" id="submitBtn">Check Match</button>
+    </form>
+
+    <div id="loading" class="hidden">Processing…</div>
+
+    <div id="result" class="card hidden">
+      <h2>Match Score: <span id="score">–</span>%</h2>
+      <div class="keywords">
+        <div>
+          <h3>Top JD Keywords Checked</h3>
+          <ul id="topk"></ul>
+        </div>
+        <div>
+          <h3>Present in Resume</h3>
+          <ul id="present"></ul>
+        </div>
+        <div>
+          <h3>Missing in Resume</h3>
+          <ul id="missing"></ul>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <small>Made for learning • FastAPI + TF-IDF + Cosine Similarity</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
